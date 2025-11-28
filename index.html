@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأستاذ في الرياضيات</title>
+    <!-- تحميل Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* خط عربي محسن */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f7fafc; /* bg-gray-50 */
+        }
+        
+        /* تلوين الرموز الرياضية لعرضها بشكل أجمل */
+        .formula-display {
+            font-family: 'Times New Roman', serif; /* خط كلاسيكي للرموز */
+        }
+        
+        /* شريط التنقل على الشاشات الكبيرة */
+        @media (min-width: 1024px) {
+            .sidebar {
+                top: 80px; /* ثابت أسفل الهيدر */
+                max-height: calc(100vh - 120px);
+                overflow-y: auto;
+            }
+        }
+
+        /* لضمان عمل الرموز الرياضية بشكل صحيح داخل الكود */
+        .formula-display sup {
+            vertical-align: super;
+            font-size: 0.7em;
+            margin-right: -2px; /* تعديل المسافات */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- رأس الصفحة (Header) -->
+    <header class="bg-white shadow-lg p-4 sticky top-0 z-20">
+        <div class="container mx-auto flex justify-between items-center px-4">
+            <h1 class="text-4xl font-extrabold text-indigo-800 flex items-center">
+                <i data-lucide="shapes" class="w-9 h-9 ml-3 text-pink-600 animate-pulse"></i>
+                منصة الأستاذ في الرياضيات
+            </h1>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container mx-auto flex-grow p-4 md:p-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- شريط التنقل الجانبي (Sidebar) -->
+            <nav id="sidebar" class="w-full lg:w-72 bg-white rounded-3xl shadow-2xl p-4 lg:p-6 flex-shrink-0 lg:sticky sidebar z-10">
+                <h2 class="text-2xl font-bold text-gray-800 mb-5 border-b pb-3">الأقسام الرئيسية</h2>
+                <ul id="nav-list" class="space-y-3">
+                    <!-- سيتم ملؤها بواسطة JS -->
+                </ul>
+            </nav>
+
+            <!-- منطقة المحتوى (Main Content Area) -->
+            <section id="content-area" class="flex-grow bg-white p-6 md:p-10 rounded-3xl shadow-2xl min-h-[70vh]">
+                <!-- سيتم ملؤها بواسطة JS -->
+            </section>
+        </div>
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-gray-900 text-white p-4 mt-12">
+        <div class="container mx-auto text-center text-sm">
+            <p>&copy; 2025 منصة الأستاذ في الرياضيات. منصة تعليمية رقمية محترفة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // === الكود الرئيسي (JavaScript) ===
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. البيانات (Data)
+            const multiplicationData = Array.from({ length: 12 }, (_, tableIndex) => {
+                const table = tableIndex + 1;
+                return {
+                    table: table,
+                    facts: Array.from({ length: 12 }, (_, factIndex) => `${table} × ${factIndex + 1} = ${table * (factIndex + 1)}`)
+                };
+            });
+
+            const beginnerData = [
+                {
+                    title: "مقدمة عن الجمع (+)",
+                    content: "الجمع هو عملية ضم شيئين أو مجموعتين معاً للحصول على المجموع الكلي. يُرمز له بالرمز (+).",
+                    steps: [
+                        "الجمع العمودي: ابدأ دائماً بجمع خانة الآحاد. إذا كان المجموع أكبر من ٩، احتفظ بالعدد المتبقي في خانة العشرات.",
+                        "مثال بدون احتفاظ: ١٢ + ٣٤. آحاد: ٢ + ٤ = ٦. عشرات: ١ + ٣ = ٤. الناتج: ٤٦.",
+                        "مثال بالاحتفاظ: ١٥ + ٧. آحاد: ٥ + ٧ = ١٢. نضع ٢ ونحتفظ بـ ١ للعشرات. عشرات: ١ + ١ = ٢. الناتج: ٢٢.",
+                        "التحقق: استخدم خط الأعداد أو العد بالأصابع للتحقق من النتائج البسيطة."
+                    ],
+                    icon: 'plus',
+                    color: 'text-green-500',
+                    bgColor: 'bg-green-100',
+                    borderColor: 'border-green-500'
+                },
+                {
+                    title: "مقدمة عن الطرح (-)",
+                    content: "الطرح هو عملية إزالة أو إنقاص عدد من عدد آخر لمعرفة الكمية المتبقية. يُرمز له بالرمز (-).",
+                    steps: [
+                        "الطرح العمودي: ابدأ بطرح خانة الآحاد. تأكد أن العدد العلوي في كل خانة أكبر من أو يساوي العدد السفلي.",
+                        "مثال بدون استلاف: ٤٥ - ٢٣. آحاد: ٥ - ٣ = ٢. عشرات: ٤ - ٢ = ٢. الناتج: ٢٢.",
+                        "مثال بالاستلاف: ٣٢ - ٧. لا يمكن طرح ٧ من ٢. نستلف ١ من العشرات (٣ تصبح ٢)، والآحاد تصبح ١٢. الآن ١٢ - ٧ = ٥. عشرات: ٢ - ٠ = ٢. الناتج: ٢٥."
+                    ],
+                    icon: 'minus',
+                    color: 'text-yellow-500',
+                    bgColor: 'bg-yellow-100',
+                    borderColor: 'border-yellow-500'
+                },
+                {
+                    title: "مقدمة عن الضرب (×)",
+                    content: "الضرب هو عملية جمع متكرر لنفس العدد. لتبسيط العملية، نستخدم الرمز (×).",
+                    steps: [
+                        "الضرب كجمع متكرر: ٤ × ٣ تعني تكرار ٤ ثلاث مرات: ٤ + ٤ + ٤ = ١٢.",
+                        "الضرب في ٠: أي عدد يُضرب في صفر يكون الناتج صفر. مثال: ٩ × ٠ = ٠.",
+                        "الضرب في ١: أي عدد يُضرب في واحد يكون الناتج العدد نفسه. مثال: ١٢ × ١ = ١٢.",
+                        "حفظ الجدول: حفظ جدول الضرب هو الطريقة الأسرع للحل."
+                    ],
+                    icon: 'x',
+                    color: 'text-pink-500',
+                    bgColor: 'bg-pink-100',
+                    borderColor: 'border-pink-500'
+                },
+                {
+                    title: "مقدمة عن القسمة (÷)",
+                    content: "القسمة هي عملية توزيع عدد معين بالتساوي على مجموعات. يُرمز لها بالرمز (÷). وهي عكس عملية الضرب.",
+                    steps: [
+                        "القسمة كطرح متكرر: ١٢ ÷ ٣ = ٤. تعني كم مرة يمكن طرح ٣ من ١٢ قبل أن تصل إلى صفر؟ (١٢ - ٣ = ٩, ٩ - ٣ = ٦, ٦ - ٣ = ٣, ٣ - ٣ = ٠) أربع مرات.",
+                        "القسمة بالبحث عن المضاعف: ٢٠ ÷ ٤. ما هو العدد الذي إذا ضربته في ٤ يعطي ٢٠؟ ٤ × ٥ = ٢٠. الناتج: ٥.",
+                        "الباقي: في بعض الأحيان، لا يمكن التوزيع بالتساوي، ويتبقى 'باقي'. مثال: ٧ ÷ ٣ = ٢ والباقي ١."
+                    ],
+                    icon: 'divide',
+                    color: 'text-blue-500',
+                    bgColor: 'bg-blue-100',
+                    borderColor: 'border-blue-500'
+                },
+            ];
+
+            const mathLaws = [
+                { law: "القانون التبادلي للجمع", formula: "س + ص = ص + س" },
+                { law: "القانون التبادلي للضرب", formula: "س × ص = ص × س" },
+                { law: "القانون التوزيعي", formula: "س × (ص + ع) = (س × ص) + (س × ع)" },
+                { law: "قانون الصفر في الجمع", formula: "س + ٠ = س" },
+                { law: "قانون الواحد في الضرب", formula: "س × ١ = س" },
+                { law: "قوة العدد (الأسس)", formula: "س<sup>ن</sup>" },
+                { law: "الجذر التربيعي", formula: "&#8730;س" },
+                { law: "النسبة المئوية", formula: "النسبة =  (الجزء × ١٠٠) ÷ الكل" },
+                { law: "معادلة الدرجة الأولى", formula: "أ س + ب = ٠" },
+                { law: "معادلة الدرجة الثانية", formula: "أ س<sup>٢</sup> + ب س + ج = ٠" },
+                { law: "المتطابقة التربيعية", formula: "(أ + ب)<sup>٢</sup> = أ<sup>٢</sup> + ٢أب + ب<sup>٢</sup>" },
+            ];
+
+            const geometryLaws = [
+                { title: "مساحة المستطيل", formula: "م = س × ص" },
+                { title: "محيط المستطيل", formula: "م ح = ٢ × (س + ص)"},
+                { title: "مساحة المربع", formula: "م = س<sup>٢</sup>" },
+                { title: "محيط المربع", formula: "م ح = ٤ × س"},
+                { title: "مساحة الدائرة", formula: "م = $\\pi$ × نق<sup>٢</sup>" }, 
+                { title: "محيط الدائرة", formula: "٢ = مح × $\\pi$ × نق" },
+                { title: "مساحة المثلث", formula: "م = (١ ÷ ٢) × ق × ع" },
+                { title: "نظرية فيثاغورس", formula: "ج<sup>٢</sup> = س<sup>٢</sup> + ص<sup>٢</sup>" },
+                { title: "حجم المكعب", formula: "ح = ل<sup>٣</sup>" },
+                { title: "مساحة متوازي الأضلاع", formula: "م = ق × ع" },
+                { title: "مساحة شبه المنحرف", formula: "م=(١÷٢)×(ق١+ق٢)×ع" },
+                
+            ];
+            
+            const navItems = [
+                { id: 'multiplication', label: 'جدول الضرب (1-12)', icon: 'target', color: 'text-pink-500', component: renderMultiplicationTable },
+                { id: 'beginner', label: 'أساسيات العمليات الأربعة', icon: 'plus', color: 'text-green-500', component: renderBeginnerMath },
+                { id: 'geometry', label: 'كل قوانين الهندسة', icon: 'shapes', color: 'text-teal-500', component: renderGeometryLaws },
+                { id: 'mathLaws', label: 'كل قوانين الرياضيات', icon: 'book', color: 'text-indigo-500', component: renderAllMathLaws },
+            ];
+
+
+            // 2. المتغيرات والعناصر
+            let activeSection = 'multiplication';
+            const contentArea = document.getElementById('content-area');
+            const navList = document.getElementById('nav-list');
+
+            // 3. الدوال المساعدة
+
+            /** يستخلص معلمة من URL */
+            function getUrlParam(name) {
+                const params = new URLSearchParams(window.location.search);
+                return params.get(name);
+            }
+
+            /** دالة مساعدة لتنسيق الصيغ الرياضية */
+            function formulaDisplay(formula, className = '') {
+                // استبدال الرموز لضمان عرض جيد (π من \$ \pi \$ و √ من &#8730;)
+                const cleanFormula = formula.replace(/\$\\pi\$/g, 'π').replace(/&#8730;/g, '√'); 
+                // نستخدم backticks لإنشاء سلسلة نصية متعددة الأسطر لـ HTML
+                return `
+                    <div class="formula-display p-4 bg-indigo-50/70 border border-indigo-200 rounded-lg text-2xl font-bold text-center overflow-x-auto ${className}" style="direction: ltr;">
+                        ${cleanFormula}
+                    </div>
+                `;
+            }
+
+            // 4. دوال عرض المحتوى
+
+            /** يعرض محتوى جدول الضرب */
+            function renderMultiplicationTable() {
+                // نستخدم || 1 لضمان أن الجدول الافتراضي هو 1 إذا لم يكن هناك معلمة
+                const selectedTable = parseInt(getUrlParam('table')) || 1; 
+                const tableData = multiplicationData.find(t => t.table === selectedTable); 
+
+                const tableButtons = multiplicationData.map(({ table }) => {
+                    const isActive = selectedTable === table;
+                    const activeClasses = 'bg-pink-600 text-white ring-4 ring-pink-300 transform scale-105';
+                    const inactiveClasses = 'bg-white text-gray-700 hover:bg-pink-50 hover:text-pink-600';
+                    
+                    // نستخدم window.switchSection لضمان الوصول إليه
+                    return `
+                        <button
+                            onclick="window.switchSection('multiplication', { table: ${table} })"
+                            class="p-3 w-12 h-12 rounded-full font-bold text-lg transition duration-200 shadow-md ${isActive ? activeClasses : inactiveClasses}"
+                            title="جدول ضرب ${table}"
+                        >
+                            ${table}
+                        </button>
+                    `;
+                }).join('');
+
+                const factsDisplay = tableData ? tableData.facts.map(fact => 
+                    `
+                    <div class="text-gray-800 font-semibold bg-pink-50 p-3 rounded-lg text-center shadow-sm hover:bg-pink-100 transition duration-150">
+                        ${fact}
+                    </div>
+                    `
+                ).join('') : '';
+
+                return `
+                    <div class="space-y-6">
+                        <h2 class="text-3xl font-extrabold text-indigo-700 border-b pb-3 mb-6">جدول الضرب (من 1 إلى 12)</h2>
+                        <div class="flex flex-wrap gap-2 justify-center p-3 bg-indigo-50 rounded-xl shadow-inner">
+                            ${tableButtons}
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-2xl border-t-4 border-pink-500">
+                            <h3 class="text-3xl font-bold text-center text-pink-600 mb-6">نتائج جدول ${selectedTable}</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                                ${factsDisplay}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            /** يعرض محتوى العمليات الأربعة */
+            function renderBeginnerMath() {
+                const cards = beginnerData.map(item => {
+                    // إنشاء قائمة الخطوات
+                    const stepsList = item.steps.map(step => `<li class="text-sm text-gray-700">${step}</li>`).join('');
+                    return `
+                        <div class="p-6 rounded-2xl shadow-xl transition duration-300 ${item.borderColor.replace('border-', 'border-t-4 border-')} hover:shadow-2xl" style="background-color: ${item.bgColor}">
+                            <div class="flex flex-col items-center justify-center mb-4">
+                                <i data-lucide="${item.icon}" class="w-10 h-10 ${item.color}"></i>
+                                <h3 class="text-xl font-bold mt-2 text-gray-800 text-center">${item.title}</h3>
+                            </div>
+                            <p class="text-gray-700 mb-4 text-sm font-semibold border-b pb-3">${item.content}</p>
+                            <h4 class="text-lg font-bold ${item.color} mb-2">طرق الحل والأمثلة:</h4>
+                            <ul class="mt-3 space-y-3 list-disc pr-5">
+                                ${stepsList}
+                            </ul>
+                        </div>
+                    `;
+                }).join('');
+                
+                return `
+                    <div class="space-y-8">
+                        <h2 class="text-3xl font-extrabold text-indigo-700 border-b pb-3 mb-6">الجمع والطرح والضرب والقسمة للمبتدئين (شرح موسع ومُعرَّب)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${cards}
+                        </div>
+                        <div class="p-6 bg-yellow-50 border-r-4 border-yellow-500 rounded-xl shadow-md">
+                            <h3 class="text-xl font-bold text-yellow-700 mb-2">نصيحة الأستاذ لتبسيط المفاهيم</h3>
+                            <p class="text-yellow-800">ابدأ دائماً بشرح العمليات باستخدام أشياء ملموسة (مثل مكعبات أو أصابع) قبل الانتقال إلى الأرقام المجردة. هذا هو أساس الفهم من الصفر.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            /** يعرض قوانين الرياضيات */
+            function renderAllMathLaws() {
+                const cards = mathLaws.map(law => 
+                    `
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">${law.law}</h3>
+                        ${formulaDisplay(law.formula, "text-indigo-800 bg-indigo-50 border-indigo-200")}
+                    </div>
+                    `
+                ).join('');
+
+                return `
+                    <div class="space-y-8">
+                        <h2 class="text-3xl font-extrabold text-indigo-700 border-b pb-3 mb-6">كل قوانين الرياضيات (القانون الرمزي فقط)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${cards}
+                        </div>
+                    </div>
+                `;
+            }
+
+            /** يعرض قوانين الهندسة */
+            function renderGeometryLaws() {
+                const cards = geometryLaws.map(law => 
+                    `
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border-l-4 border-teal-500 hover:shadow-2xl transition duration-300">
+                        <h3 class="text-xl font-bold text-teal-700 mb-4">${law.title}</h3>
+                        ${formulaDisplay(law.formula, "text-teal-800 bg-teal-50 border-teal-200")}
+                    </div>
+                    `
+                ).join('');
+
+                return `
+                    <div class="space-y-8">
+                        <h2 class="text-3xl font-extrabold text-indigo-700 border-b pb-3 mb-6">كل قوانين الهندسة (القانون الرمزي فقط)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${cards}
+                        </div>
+                    </div>
+                `;
+            }
+
+
+            // 5. دوال التحكم والتهيئة
+
+            /**
+             * تبديل القسم النشط وعرض محتواه
+             * تم تعريفه كـ window.switchSection لضمان الوصول إليه من الـ HTML (onclick)
+             */
+            window.switchSection = function(sectionId, params = {}) {
+                activeSection = sectionId;
+                
+                // تحديث حالة الأزرار
+                document.querySelectorAll('#nav-list button').forEach(button => {
+                    button.classList.remove('bg-indigo-700', 'text-white', 'shadow-xl', 'shadow-indigo-300/50');
+                    button.classList.add('text-gray-700', 'hover:bg-indigo-50', 'hover:text-indigo-700');
+                    
+                    const icon = button.querySelector('i');
+                    if (icon) {
+                        const item = navItems.find(i => `nav-${i.id}` === button.id);
+                        if (item) {
+                           icon.classList.add(item.color);
+                           icon.classList.remove('text-white');
+                        }
+                    }
+                });
+
+                const activeBtn = document.getElementById(`nav-${sectionId}`);
+                if (activeBtn) {
+                    activeBtn.classList.add('bg-indigo-700', 'text-white', 'shadow-xl', 'shadow-indigo-300/50');
+                    activeBtn.classList.remove('text-gray-700', 'hover:bg-indigo-50', 'hover:text-indigo-700');
+                    
+                    const icon = activeBtn.querySelector('i');
+                    if (icon) {
+                        // يجب إزالة اللون القديم من الأيقونة وإضافة اللون الأبيض
+                        const oldColorClass = navItems.find(i => i.id === sectionId).color;
+                        icon.classList.remove(oldColorClass); 
+                        icon.classList.add('text-white');
+                    }
+                }
+
+                // تحديث المحتوى
+                const activeItem = navItems.find(item => item.id === sectionId);
+                if (activeItem && activeItem.component) {
+                    contentArea.innerHTML = activeItem.component();
+                    lucide.createIcons(); // تفعيل الأيقونات داخل المحتوى الجديد
+                }
+                
+                // تحديث URL (للسماح بالرجوع)
+                let newUrl = window.location.pathname + `?section=${sectionId}`;
+                
+                if (sectionId === 'multiplication' && params.table !== undefined) { 
+                    newUrl += `&table=${params.table}`;
+                }
+                window.history.pushState({ section: sectionId, params: params }, '', newUrl);
+            }
+
+            /** ينشئ شريط التنقل (الـ Sidebar) */
+            function createNavButtons() {
+                navList.innerHTML = navItems.map(item => 
+                    `
+                    <li>
+                        <button
+                            id="nav-${item.id}"
+                            onclick="window.switchSection('${item.id}')"
+                            class="w-full text-right p-4 rounded-xl transition duration-300 flex items-center space-x-4 space-x-reverse text-lg text-gray-700 hover:bg-indigo-50 hover:text-indigo-700"
+                        >
+                            <i data-lucide="${item.icon}" class="w-6 h-6 ${item.color}"></i>
+                            <span class="font-semibold">${item.label}</span>
+                        </button>
+                    </li>
+                    `
+                ).join('');
+                lucide.createIcons();
+            }
+
+            /** التهيئة الأولية للتطبيق */
+            function initApp() {
+                createNavButtons();
+                
+                const initialSection = getUrlParam('section') || 'multiplication';
+                
+                // معالجة التنقل الخلفي
+                window.onpopstate = function() {
+                    const popSection = getUrlParam('section') || 'multiplication';
+                    // استدعاء آمن لمعلمة الجدول
+                    switchSection(popSection, { table: getUrlParam('table') }); 
+                };
+                
+                // عرض القسم الافتراضي
+                switchSection(initialSection, { table: getUrlParam('table') });
+            }
+
+            // تشغيل دالة التهيئة بعد تحميل الـ DOM بالكامل 
+            initApp();
+        });
+    </script>
+</body>
+</html>
